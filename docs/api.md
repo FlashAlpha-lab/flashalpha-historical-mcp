@@ -1,7 +1,7 @@
 # FlashAlpha Historical MCP — Tool Reference
 
-This document mirrors the underlying REST API at
-[`https://historical.flashalpha.com`](https://historical.flashalpha.com).
+This document mirrors the underlying REST API at `https://historical.flashalpha.com`.
+Human-readable docs: [Historical API](https://flashalpha.com/docs/historical-api?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-historical-mcp&utm_content=api-reference).
 
 Every analytics tool below takes:
 

@@ -131,7 +131,7 @@ the live API).
 apiKey: "fa_your_key_here"
 ```
 
-Get a free key at [flashalpha.com](https://flashalpha.com).
+Get a free key at [flashalpha.com](https://flashalpha.com/?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-historical-mcp&utm_content=authentication).
 
 ---
 
@@ -183,6 +183,71 @@ See [`docs/api.md`](docs/api.md) for full parameter & response shapes.
 > What did the 0DTE chain look like 30 minutes before the FOMC announcement
   on 2024-09-18?
 ```
+
+### Sample tool call
+
+Ask *"What did AAPL gamma exposure look like at 11:30 ET on March 20, 2026?"* and
+the assistant calls `get_historical_gex`:
+
+```json
+{
+  "name": "get_historical_gex",
+  "arguments": {
+    "symbol": "AAPL",
+    "at": "2026-03-20T11:30:00",
+    "apiKey": "fa_your_key_here"
+  }
+}
+```
+
+> Sample response, trimmed. Values are illustrative, not market data. Your key returns live numbers in the same shape.
+
+```json
+{
+  "symbol": "AAPL",
+  "underlying_price": 250.0,
+  "as_of": "2026-03-20T15:30:00Z",
+  "gamma_flip": 246.5,
+  "gamma_flip_status": "available",
+  "net_gex": 412500000,
+  "net_gex_label": "positive",
+  "strikes": [
+    {
+      "strike": 245.0,
+      "call_gex": 38200000,
+      "put_gex": -51700000,
+      "net_gex": -13500000,
+      "call_oi": 8400,
+      "put_oi": 11300
+    },
+    {
+      "strike": 250.0,
+      "call_gex": 96400000,
+      "put_gex": -42100000,
+      "net_gex": 54300000,
+      "call_oi": 21500,
+      "put_oi": 9200
+    },
+    {
+      "strike": 255.0,
+      "call_gex": 71800000,
+      "put_gex": -9600000,
+      "net_gex": 62200000,
+      "call_oi": 16900,
+      "put_oi": 2300
+    }
+  ],
+  "endpoint_version": "2026.12.04",
+  "archive_as_of": {
+    "equity_feed": "2026-03-20T15:30:00Z",
+    "equity_options_feed": "2026-03-20T15:30:00Z",
+    "oi_feed": "2026-03-19T20:00:00Z"
+  }
+}
+```
+
+The full result lists every strike. `archive_as_of` shows when the replayed rows were
+stored; see [Data provenance](#data-provenance-data_as_of-and-archive_as_of) below.
 
 ---
 
@@ -247,8 +312,8 @@ A field is `null` when the result did not read that class of data - a GEX call r
 equity spot, the option chain and settled OI, so `futures_feed` being `null` says nothing
 about the answer.
 
-Full reference: <https://flashalpha.com/docs/lab-api-overview#response-envelope> and the
-methodology whitepaper at <https://flashalpha.com/methodology#freshness-reporting>.
+Full reference: [response envelope docs](https://flashalpha.com/docs/lab-api-overview?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-historical-mcp&utm_content=data-provenance#response-envelope) and the
+[methodology whitepaper](https://flashalpha.com/methodology?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-historical-mcp&utm_content=data-provenance#freshness-reporting).
 
 ## Coverage
 
