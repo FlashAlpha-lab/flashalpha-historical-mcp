@@ -140,7 +140,7 @@ Get a free key at [flashalpha.com](https://flashalpha.com/?utm_source=github&utm
 Every analytics tool takes a required `at` parameter:
 
 - `at: "2026-03-05T15:30:00"` — minute-level (ET wall-clock)
-- `at: "2026-03-05"` — defaults to 16:00 ET (session close)
+- `at: "2026-03-05"` — resolves to the session close: 15:55 ET for exposure tools such as `get_historical_gex`
 
 | Tool | Description |
 |---|---|
@@ -317,9 +317,9 @@ Full reference: [response envelope docs](https://flashalpha.com/docs/lab-api-ove
 
 ## Coverage
 
-- **Symbols:** SPY from 2017-01-03 and 200+ other symbols. Call
-  `get_historical_coverage` for each symbol's dates.
-- **Range:** 2017-01-03 → 2026-04-02 (extended forward as new data is published)
+- **Symbols:** SPY from 2017-01-03 and 200+ other symbols.
+- **Range:** dates differ by symbol. Call `get_historical_coverage` for each
+  symbol's dates.
 - **Granularity:** 1-minute option quotes, greeks, stock bars; EOD OI / SVI /
   macro
 
