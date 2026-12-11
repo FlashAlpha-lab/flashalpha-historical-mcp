@@ -89,8 +89,6 @@ Greek exposure by strike (gamma / delta / vanna / charm).
 | `apiKey` | yes | |
 | `symbol` | yes | |
 | `at` | yes | |
-| `expiration` | no | Filter to single expiry |
-| `min_oi` | no (gex only) | OI threshold |
 
 **Known gaps:** `call_volume` / `put_volume` always `0`; `call_oi_change` /
 `put_oi_change` always `null`.

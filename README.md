@@ -206,7 +206,7 @@ the assistant calls `get_historical_gex`:
 {
   "symbol": "AAPL",
   "underlying_price": 250.0,
-  "as_of": "2026-03-20T15:30:00Z",
+  "as_of": "2026-03-20T11:30:00",
   "gamma_flip": 246.5,
   "gamma_flip_status": "available",
   "net_gex": 412500000,
@@ -317,7 +317,8 @@ Full reference: [response envelope docs](https://flashalpha.com/docs/lab-api-ove
 
 ## Coverage
 
-- **Symbols:** SPY (more on demand)
+- **Symbols:** SPY from 2017-01-03 and 200+ other symbols. Call
+  `get_historical_coverage` for each symbol's dates.
 - **Range:** 2017-01-03 → 2026-04-02 (extended forward as new data is published)
 - **Granularity:** 1-minute option quotes, greeks, stock bars; EOD OI / SVI /
   macro
