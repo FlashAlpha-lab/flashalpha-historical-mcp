@@ -1,7 +1,7 @@
 # FlashAlpha Historical MCP — Tool Reference
 
-This document mirrors the underlying REST API at
-[`https://historical.flashalpha.com`](https://historical.flashalpha.com).
+This document mirrors the underlying REST API at `https://historical.flashalpha.com`.
+Human-readable docs: [Historical API](https://flashalpha.com/docs/historical-api?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-historical-mcp&utm_content=api-reference).
 
 Every analytics tool below takes:
 
@@ -89,8 +89,6 @@ Greek exposure by strike (gamma / delta / vanna / charm).
 | `apiKey` | yes | |
 | `symbol` | yes | |
 | `at` | yes | |
-| `expiration` | no | Filter to single expiry |
-| `min_oi` | no (gex only) | OI threshold |
 
 **Known gaps:** `call_volume` / `put_volume` always `0`; `call_oi_change` /
 `put_oi_change` always `null`.
