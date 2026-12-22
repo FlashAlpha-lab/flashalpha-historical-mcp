@@ -158,7 +158,7 @@ expiry, term structure, IV dispersion, GEX/theta by DTE bucket.
 ### `get_historical_advanced_volatility`
 
 SVI parameters, forward prices, total variance surface, arbitrage flags,
-variance swap fair values, greek surfaces (vanna/charm/volga/speed).
+variance swap fair values, greek surfaces (vanna/charm/volga/speed). Alpha only.
 
 ---
 
@@ -166,7 +166,7 @@ variance swap fair values, greek surfaces (vanna/charm/volga/speed).
 
 ### `get_historical_vrp`
 
-VRP dashboard with **date-bounded** percentile history — only snapshots
+Alpha only. VRP dashboard with **date-bounded** percentile history — only snapshots
 dated strictly before `at` are included, so percentile and z-score reflect
 what was knowable at that moment (no future leakage).
 
@@ -182,18 +182,18 @@ feed).
 |---|---|---|
 | 400 | `invalid_at` | Missing or malformed `at` |
 | 401 | — | Bad `apiKey` |
-| 403 | `tier_restricted` | User tier below Alpha |
+| 403 | `tier_restricted` | Free or Basic key; an Alpha-only tool, or a date older than 12 months, on Growth (`required_plan: "Alpha"` plus `earliest_date` for a date limit) |
 | 404 | `symbol_not_found` | Symbol has no data at `at` |
 | 404 | `no_coverage` | Symbol not in historical dataset |
 | 404 | `no_data` | `(symbol, at)` outside coverage / inside gap |
 | 404 | `insufficient_data` | Surface grid too sparse |
-| 429 | — | Daily quota exhausted (shared with live) |
+| 429 | `concurrency_limit` | More than 4 historical requests in flight for the account (historical calls do not count toward the daily limit) |
 
 ---
 
 ## Notes
 
 - **Timezone:** stored `at` values are ET wall-clock. Don't shift by UTC offset.
-- **Quota:** Historical calls share your daily plan quota with the live API.
+- **Quota:** Historical calls do not count toward your daily plan quota. Up to 4 run at once per account; more return `429 concurrency_limit`.
 - **Latency:** simple lookups ~50-300 ms; full `adv_volatility` /
   `stock_summary` ~500-1500 ms on cold hits.
