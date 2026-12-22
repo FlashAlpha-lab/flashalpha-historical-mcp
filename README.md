@@ -127,8 +127,7 @@ Historical validates against the same user table. **Growth** covers the last
 12 months on the tools Growth has live. **Alpha** covers the full archive and the
 Alpha-only tools (`get_historical_vrp`, `get_historical_advanced_volatility`).
 A Growth call for a date older than 12 months returns `403 tier_restricted` with
-`required_plan: "Alpha"` and `earliest_date`. Historical calls do not count
-toward your daily limit. Up to 4 run at once per account; more return
+`required_plan: "Alpha"` and `earliest_date`. Historical calls count toward your daily limit, shared with the live API. Up to 4 run at once per account; more return
 `429 concurrency_limit`.
 
 ```

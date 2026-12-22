@@ -187,13 +187,14 @@ feed).
 | 404 | `no_coverage` | Symbol not in historical dataset |
 | 404 | `no_data` | `(symbol, at)` outside coverage / inside gap |
 | 404 | `insufficient_data` | Surface grid too sparse |
-| 429 | `concurrency_limit` | More than 4 historical requests in flight for the account (historical calls do not count toward the daily limit) |
+| 429 | — | Daily quota exhausted (shared with live) |
+| 429 | `concurrency_limit` | More than 4 historical requests in flight for the account |
 
 ---
 
 ## Notes
 
 - **Timezone:** stored `at` values are ET wall-clock. Don't shift by UTC offset.
-- **Quota:** Historical calls do not count toward your daily plan quota. Up to 4 run at once per account; more return `429 concurrency_limit`.
+- **Quota:** Historical calls share your daily plan quota with the live API. Up to 4 run at once per account; more return `429 concurrency_limit`.
 - **Latency:** simple lookups ~50-300 ms; full `adv_volatility` /
   `stock_summary` ~500-1500 ms on cold hits.
