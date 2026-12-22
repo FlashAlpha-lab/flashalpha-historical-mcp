@@ -13,7 +13,7 @@ pain, or the full stock summary looked like at **any minute back to
 > **Point-in-time replay since 2017.** Backtest dealer positioning (GEX, VRP,
 > vanna/charm, max pain) at any minute since 2017-01-03, then trade the same
 > endpoints live. No look-ahead, no training-serving skew. The Historical API
-> is an **Alpha tier** capability.
+> starts at the **Growth tier** (the last 12 months); **Alpha** covers the full archive.
 
 ---
 
@@ -123,9 +123,12 @@ Open **Cascade > MCP Servers** and add:
 ## Authentication
 
 Every tool call requires an `apiKey` parameter — same key as live FlashAlpha.
-Historical validates against the same user table; **Alpha plan or higher**
-on every endpoint. Calls count against your daily plan quota (shared with
-the live API).
+Historical validates against the same user table. **Growth** covers the last
+12 months on the tools Growth has live. **Alpha** covers the full archive and the
+Alpha-only tools (`get_historical_vrp`, `get_historical_advanced_volatility`).
+A Growth call for a date older than 12 months returns `403 tier_restricted` with
+`required_plan: "Alpha"` and `earliest_date`. Historical calls count toward your daily limit, shared with the live API. Up to 4 run at once per account; more return
+`429 concurrency_limit`.
 
 ```
 apiKey: "fa_your_key_here"
@@ -159,8 +162,8 @@ Every analytics tool takes a required `at` parameter:
 | `get_historical_max_pain` | Pain curve, OI breakdown, dealer alignment, pin probability |
 | `get_historical_stock_summary` | Composite — price, vol, flow, exposure, macro |
 | `get_historical_volatility` | Realized-vs-implied ladder, skew profiles, term structure |
-| `get_historical_advanced_volatility` | SVI parameters, variance surface, arbitrage flags, variance swap fairs |
-| `get_historical_vrp` | VRP dashboard with leak-free percentiles (date-bounded) |
+| `get_historical_advanced_volatility` | Alpha. SVI parameters, variance surface, arbitrage flags, variance swap fairs |
+| `get_historical_vrp` | Alpha. VRP dashboard with leak-free percentiles (date-bounded) |
 
 See [`docs/api.md`](docs/api.md) for full parameter & response shapes.
 
@@ -260,7 +263,7 @@ curl "https://historical.flashalpha.com/v1/strategies/sell-window/SPY?at=2026-10
   -H "X-Api-Key: YOUR_API_KEY"
 ```
 
-`at=<session>T09:35:00` returns the backtest's entry strikes. It needs Alpha or higher. The historical SDKs have typed methods. See [flashalpha-historical-python](https://github.com/FlashAlpha-lab/flashalpha-historical-python) for an example.
+`at=<session>T09:35:00` returns the backtest's entry strikes. It needs Growth or higher: Growth covers the last 12 months, Alpha the full archive. The historical SDKs have typed methods. See [flashalpha-historical-python](https://github.com/FlashAlpha-lab/flashalpha-historical-python) for an example.
 
 **Read more:** [historical docs](https://flashalpha.com/docs/historical-sell-window?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-historical-mcp&utm_content=sell-window) | [trading guide](https://flashalpha.com/articles/complete-guide-trading-sell-window-spy-qqq-iwm?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-historical-mcp&utm_content=sell-window) | [every backtested trade](https://flashalpha.com/articles/sell-window-backtest-every-trade-2018-2026?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-historical-mcp&utm_content=sell-window)
 
@@ -343,8 +346,9 @@ MIT
 
 ## Get access
 
-The Historical API requires the **Alpha tier ($1,499/mo)**. It replays GEX, VRP and
-aggregate vanna and charm exposure at any minute, with SPY from 2017-01-03.
+The Historical API starts at the **Growth tier ($299/mo)**, which covers the last 12 months.
+The **Alpha tier ($1,499/mo)** covers the full archive, with SPY from 2017-01-03. It replays
+GEX, VRP and aggregate vanna and charm exposure at any minute.
 
 Quant teams, prop desks, and vol funds:
 **[flashalpha.com/for-quant-teams](https://flashalpha.com/for-quant-teams?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-historical-mcp)**
